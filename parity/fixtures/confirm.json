@@ -1,0 +1,80 @@
+{
+    "case": "confirm",
+    "upstream": "csgt/ui",
+    "version": "v4.1000.27",
+    "php": "8.3.37",
+    "output": {
+        "guest_screen": {
+            "status": 302,
+            "location": "/login",
+            "body": null
+        },
+        "screen": {
+            "component": "csgt-confirm-password",
+            "params": {
+                "action": "http://localhost/password/confirm",
+                "forgot-url": "http://localhost/password/reset",
+                "csrf": "eAbXRMqfQHvh16cQdcYMQdt8u7hCHPJHSrCzc32x",
+                "errors": [],
+                "old": []
+            }
+        },
+        "empty": {
+            "status": 422,
+            "location": null,
+            "body": {
+                "message": "password es requerido.",
+                "errors": {
+                    "password": [
+                        "password es requerido."
+                    ]
+                }
+            }
+        },
+        "wrong": {
+            "status": 422,
+            "location": null,
+            "body": {
+                "message": "The password is incorrect.",
+                "errors": {
+                    "password": [
+                        "The password is incorrect."
+                    ]
+                }
+            }
+        },
+        "wrong_screen": {
+            "component": "csgt-confirm-password",
+            "params": {
+                "action": "http://localhost/password/confirm",
+                "forgot-url": "http://localhost/password/reset",
+                "csrf": "eAbXRMqfQHvh16cQdcYMQdt8u7hCHPJHSrCzc32x",
+                "errors": {
+                    "password": [
+                        "The password is incorrect."
+                    ]
+                },
+                "old": {
+                    "_token": "eAbXRMqfQHvh16cQdcYMQdt8u7hCHPJHSrCzc32x"
+                }
+            }
+        },
+        "success": {
+            "status": 302,
+            "location": "/home",
+            "body": null
+        },
+        "json_success": {
+            "status": 204,
+            "location": null,
+            "body": null
+        },
+        "guest_post": {
+            "status": 401,
+            "location": null,
+            "body": {
+                "message": "Unauthenticated."
+            }
+        }
+    }
+}

@@ -1,0 +1,136 @@
+{
+    "case": "register",
+    "upstream": "csgt/ui",
+    "version": "v4.1000.27",
+    "php": "8.3.37",
+    "output": {
+        "screen": {
+            "component": "csgt-register",
+            "params": {
+                "action": "http://localhost/register",
+                "login-url": "http://localhost/login",
+                "csrf": "LKbNb9xZRbFTHrAcj66Y4Ldx6pX44D5VQw8RJd6G",
+                "errors": [],
+                "old": []
+            }
+        },
+        "empty": {
+            "status": 422,
+            "location": null,
+            "body": {
+                "message": "name es requerido. (and 2 more errors)",
+                "errors": {
+                    "name": [
+                        "name es requerido."
+                    ],
+                    "email": [
+                        "email es requerido."
+                    ],
+                    "password": [
+                        "password es requerido."
+                    ]
+                }
+            }
+        },
+        "bad_email": {
+            "status": 422,
+            "location": null,
+            "body": {
+                "message": "email debe ser un email válido.",
+                "errors": {
+                    "email": [
+                        "email debe ser un email válido."
+                    ]
+                }
+            }
+        },
+        "taken_email": {
+            "status": 422,
+            "location": null,
+            "body": {
+                "message": "email ya fue tomado.",
+                "errors": {
+                    "email": [
+                        "email ya fue tomado."
+                    ]
+                }
+            }
+        },
+        "short_password": {
+            "status": 422,
+            "location": null,
+            "body": {
+                "message": "password debe ser de al menos 8 caracteres.",
+                "errors": {
+                    "password": [
+                        "password debe ser de al menos 8 caracteres."
+                    ]
+                }
+            }
+        },
+        "password_not_confirmed": {
+            "status": 422,
+            "location": null,
+            "body": {
+                "message": "Confirmación de password no coincide.",
+                "errors": {
+                    "password": [
+                        "Confirmación de password no coincide."
+                    ]
+                }
+            }
+        },
+        "long_name": {
+            "status": 422,
+            "location": null,
+            "body": {
+                "message": "name no puede ser mayor que 255 caracteres.",
+                "errors": {
+                    "name": [
+                        "name no puede ser mayor que 255 caracteres."
+                    ]
+                }
+            }
+        },
+        "web_failure": {
+            "component": "csgt-register",
+            "params": {
+                "action": "http://localhost/register",
+                "login-url": "http://localhost/login",
+                "csrf": "AIcVZW6mAGXnaPVR1SHuhBjEvd6v0HLwRXY8CUD8",
+                "errors": {
+                    "email": [
+                        "email debe ser un email válido."
+                    ]
+                },
+                "old": {
+                    "email": "bad",
+                    "name": "New User",
+                    "_token": "AIcVZW6mAGXnaPVR1SHuhBjEvd6v0HLwRXY8CUD8"
+                }
+            }
+        },
+        "success": {
+            "status": 302,
+            "location": "/home",
+            "body": null
+        },
+        "success_home": 200,
+        "created": {
+            "name": "New User",
+            "hash_prefix": "$2y$",
+            "password_ok": true,
+            "verified": false
+        },
+        "json_success": {
+            "status": 201,
+            "location": null,
+            "body": []
+        },
+        "register_page_when_logged_in": {
+            "status": 302,
+            "location": "/home",
+            "body": null
+        }
+    }
+}

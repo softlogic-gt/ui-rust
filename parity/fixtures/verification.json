@@ -1,0 +1,70 @@
+{
+    "case": "verification",
+    "upstream": "csgt/ui",
+    "version": "v4.1000.27",
+    "php": "8.3.37",
+    "output": {
+        "guest_notice": {
+            "status": 302,
+            "location": "/login",
+            "body": null
+        },
+        "notice": {
+            "component": "csgt-verify-email",
+            "params": {
+                "action": "http://localhost/email/resend",
+                "csrf": "PF4okJSR1F2x6rC27NQLbP1Beo9TYfETGTZFdOT9",
+                "errors": [],
+                "old": []
+            }
+        },
+        "verified_user_notice": {
+            "status": 302,
+            "location": "/home",
+            "body": null
+        },
+        "resend_screen": {
+            "component": "csgt-verify-email",
+            "params": {
+                "action": "http://localhost/email/resend",
+                "status": "Se envió un nuevo enlace de verificación a tu correo electrónico.",
+                "csrf": "PF4okJSR1F2x6rC27NQLbP1Beo9TYfETGTZFdOT9",
+                "errors": [],
+                "old": []
+            }
+        },
+        "resend_mail": 1,
+        "resend_json": 202,
+        "resend_verified": {
+            "status": 302,
+            "location": "/home",
+            "body": null
+        },
+        "resend_verified_json": 204,
+        "verify_unsigned": 403,
+        "verify_other_id": 403,
+        "verify_wrong_hash": 403,
+        "verify_guest": {
+            "status": 302,
+            "location": "/login",
+            "body": null
+        },
+        "verify_json": {
+            "status": 204,
+            "location": null,
+            "body": null
+        },
+        "verified_after_json": true,
+        "verify_success": {
+            "status": 302,
+            "location": "/home",
+            "body": null
+        },
+        "verified_after": true,
+        "verify_again": {
+            "status": 302,
+            "location": "/home",
+            "body": null
+        }
+    }
+}

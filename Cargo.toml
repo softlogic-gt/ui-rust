@@ -1,0 +1,24 @@
+[package]
+name = "csgt-auth"
+version = "0.3.0"
+edition = "2024"
+rust-version = "1.99"
+description = "Login, registration, password reset, email verification and password confirmation screens for CSGT apps."
+repository = "https://github.com/softlogic-gt/ui-rust"
+publish = false
+include = ["src/**", "resources/**", "Cargo.toml", "README.md"]
+
+[dependencies]
+laravel-rust = { version = "0.3", default-features = false, features = ["database"] }
+# The screens' props are JSON objects (never printed attributes), see docs/decisions/0003.
+serde_json = "1"
+
+[features]
+default = ["mysql"]
+# The database driver of `laravel-rust`; the crate does not build without one.
+# Apps on another driver depend on this crate with `default-features = false`
+# and enable that driver on `laravel-rust` themselves.
+mysql = ["laravel-rust/database-mysql"]
+
+[dev-dependencies]
+laravel-rust = { version = "0.3", default-features = false, features = ["minijinja", "database-mysql"] }

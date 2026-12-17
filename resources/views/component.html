@@ -1,0 +1,6 @@
+{#- One Vue auth screen of @csgt/sidebar. The props are a JSON object in a single-quoted attribute, never printed values: see docs/decisions/0003. -#}
+{% extends layout %}
+
+{% block content %}
+<{{ component }} v-bind='{{ props|tojson }}'></{{ component }}>
+{% endblock %}

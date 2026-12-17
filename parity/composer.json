@@ -1,0 +1,14 @@
+{
+    "name": "softlogic-gt/csgt-auth-parity",
+    "description": "Runs csgt/ui to record the outputs the Rust port must reproduce.",
+    "type": "project",
+    "require": {
+        "php": "^8.3",
+        "csgt/ui": "4.1000.27",
+        "orchestra/testbench": "^11.0"
+    },
+    "config": {
+        "sort-packages": true
+    },
+    "minimum-stability": "stable"
+}

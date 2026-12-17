@@ -1,0 +1,143 @@
+{
+    "case": "routes",
+    "upstream": "csgt/ui",
+    "version": "v4.1000.27",
+    "php": "8.3.37",
+    "output": [
+        {
+            "methods": [
+                "POST"
+            ],
+            "uri": "/email/resend",
+            "name": "verification.resend",
+            "middleware": [
+                "auth",
+                "throttle:6,1"
+            ]
+        },
+        {
+            "methods": [
+                "GET"
+            ],
+            "uri": "/email/verify",
+            "name": "verification.notice",
+            "middleware": [
+                "auth"
+            ]
+        },
+        {
+            "methods": [
+                "GET"
+            ],
+            "uri": "/email/verify/{id}/{hash}",
+            "name": "verification.verify",
+            "middleware": [
+                "auth",
+                "signed",
+                "throttle:6,1"
+            ]
+        },
+        {
+            "methods": [
+                "GET"
+            ],
+            "uri": "/login",
+            "name": "login",
+            "middleware": [
+                "guest"
+            ]
+        },
+        {
+            "methods": [
+                "POST"
+            ],
+            "uri": "/login",
+            "name": null,
+            "middleware": [
+                "guest"
+            ]
+        },
+        {
+            "methods": [
+                "POST"
+            ],
+            "uri": "/logout",
+            "name": "logout",
+            "middleware": [
+                "auth"
+            ]
+        },
+        {
+            "methods": [
+                "GET"
+            ],
+            "uri": "/password/confirm",
+            "name": "password.confirm",
+            "middleware": [
+                "auth"
+            ]
+        },
+        {
+            "methods": [
+                "POST"
+            ],
+            "uri": "/password/confirm",
+            "name": null,
+            "middleware": [
+                "auth"
+            ]
+        },
+        {
+            "methods": [
+                "POST"
+            ],
+            "uri": "/password/email",
+            "name": "password.email",
+            "middleware": []
+        },
+        {
+            "methods": [
+                "GET"
+            ],
+            "uri": "/password/reset",
+            "name": "password.request",
+            "middleware": []
+        },
+        {
+            "methods": [
+                "POST"
+            ],
+            "uri": "/password/reset",
+            "name": "password.update",
+            "middleware": []
+        },
+        {
+            "methods": [
+                "GET"
+            ],
+            "uri": "/password/reset/{token}",
+            "name": "password.reset",
+            "middleware": []
+        },
+        {
+            "methods": [
+                "GET"
+            ],
+            "uri": "/register",
+            "name": "register",
+            "middleware": [
+                "guest"
+            ]
+        },
+        {
+            "methods": [
+                "POST"
+            ],
+            "uri": "/register",
+            "name": null,
+            "middleware": [
+                "guest"
+            ]
+        }
+    ]
+}

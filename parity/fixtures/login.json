@@ -1,0 +1,199 @@
+{
+    "case": "login",
+    "upstream": "csgt/ui",
+    "version": "v4.1000.27",
+    "php": "8.3.37",
+    "output": {
+        "hash_prefix": "$2y$",
+        "password": "correct horse battery",
+        "hash": "$2y$10$xFbRjPDStBUSB9Z0.LoyVeVJ1t/v0fz7mz87ZwhkFU10wd.61htXW",
+        "email": "ana@example.com",
+        "screen": {
+            "component": "csgt-login",
+            "params": {
+                "action": "http://localhost/login",
+                "forgot-url": "http://localhost/password/reset",
+                "register-url": "http://localhost/register",
+                "csrf": "VtE64buIFhDRgkA1pYnFe1x9mRUAMCr5DKCtfp9k",
+                "errors": [],
+                "old": []
+            }
+        },
+        "success": {
+            "status": 302,
+            "location": "/home",
+            "body": null,
+            "home": 200
+        },
+        "remember_cookie": true,
+        "logout": {
+            "status": 302,
+            "location": "/",
+            "body": null,
+            "home": 302
+        },
+        "failure": {
+            "component": "csgt-login",
+            "params": {
+                "action": "http://localhost/login",
+                "forgot-url": "http://localhost/password/reset",
+                "register-url": "http://localhost/register",
+                "csrf": "LiiEPTRoGNoG3arkbR0t7tAcoXzZTv4Nm1jCnCH7",
+                "errors": {
+                    "email": [
+                        "Las credenciales son incorrectas."
+                    ]
+                },
+                "old": {
+                    "email": "ana@example.com",
+                    "remember": null,
+                    "_token": "LiiEPTRoGNoG3arkbR0t7tAcoXzZTv4Nm1jCnCH7"
+                }
+            }
+        },
+        "failure_status": 302,
+        "unknown_user": {
+            "component": "csgt-login",
+            "params": {
+                "action": "http://localhost/login",
+                "forgot-url": "http://localhost/password/reset",
+                "register-url": "http://localhost/register",
+                "csrf": "LiiEPTRoGNoG3arkbR0t7tAcoXzZTv4Nm1jCnCH7",
+                "errors": {
+                    "email": [
+                        "Las credenciales son incorrectas."
+                    ]
+                },
+                "old": {
+                    "email": "nobody@example.com",
+                    "_token": "LiiEPTRoGNoG3arkbR0t7tAcoXzZTv4Nm1jCnCH7"
+                }
+            }
+        },
+        "missing_fields": {
+            "status": 422,
+            "location": null,
+            "body": {
+                "message": "email es requerido. (and 1 more error)",
+                "errors": {
+                    "email": [
+                        "email es requerido."
+                    ],
+                    "password": [
+                        "password es requerido."
+                    ]
+                }
+            }
+        },
+        "json_success": {
+            "status": 204,
+            "location": null,
+            "body": null
+        },
+        "json_failure": {
+            "status": 422,
+            "location": null,
+            "body": {
+                "message": "Las credenciales son incorrectas.",
+                "errors": {
+                    "email": [
+                        "Las credenciales son incorrectas."
+                    ]
+                }
+            }
+        },
+        "throttle": [
+            {
+                "status": 422,
+                "location": null,
+                "body": {
+                    "message": "Las credenciales son incorrectas.",
+                    "errors": {
+                        "email": [
+                            "Las credenciales son incorrectas."
+                        ]
+                    }
+                }
+            },
+            {
+                "status": 422,
+                "location": null,
+                "body": {
+                    "message": "Las credenciales son incorrectas.",
+                    "errors": {
+                        "email": [
+                            "Las credenciales son incorrectas."
+                        ]
+                    }
+                }
+            },
+            {
+                "status": 422,
+                "location": null,
+                "body": {
+                    "message": "Las credenciales son incorrectas.",
+                    "errors": {
+                        "email": [
+                            "Las credenciales son incorrectas."
+                        ]
+                    }
+                }
+            },
+            {
+                "status": 422,
+                "location": null,
+                "body": {
+                    "message": "Las credenciales son incorrectas.",
+                    "errors": {
+                        "email": [
+                            "Las credenciales son incorrectas."
+                        ]
+                    }
+                }
+            },
+            {
+                "status": 422,
+                "location": null,
+                "body": {
+                    "message": "Las credenciales son incorrectas.",
+                    "errors": {
+                        "email": [
+                            "Las credenciales son incorrectas."
+                        ]
+                    }
+                }
+            },
+            {
+                "status": 429,
+                "location": null,
+                "body": {
+                    "message": "Demasiados intentos.  Porfavor intente de nuevo en 59 segundos.",
+                    "errors": {
+                        "email": [
+                            "Demasiados intentos.  Porfavor intente de nuevo en 59 segundos."
+                        ]
+                    }
+                }
+            }
+        ],
+        "throttle_blocks_right_password": {
+            "status": 429,
+            "location": null,
+            "body": {
+                "message": "Demasiados intentos.  Porfavor intente de nuevo en 59 segundos.",
+                "errors": {
+                    "email": [
+                        "Demasiados intentos.  Porfavor intente de nuevo en 59 segundos."
+                    ]
+                }
+            }
+        },
+        "throttle_other_user": 204,
+        "guest_redirect": "/login",
+        "login_page_when_logged_in": {
+            "status": 302,
+            "location": "/home",
+            "body": null
+        }
+    }
+}

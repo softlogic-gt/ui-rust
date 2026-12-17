@@ -68,6 +68,24 @@ JSON clients get `204` (login, logout, confirm, verify), `201` (register), `202`
 
 Registration is on by default for parity: set `AUTH_REGISTER=false` for a closed system.
 
+## Reacting to registration
+
+`POST /register` dispatches `csgt_auth::Registered { user_id, email }` after inserting the user, in the same database transaction, before logging them in. Listen to it to assign a default role:
+
+```rust
+use csgt_auth::Registered;
+use laravel::event::{Event, listener};
+
+#[listener]
+pub async fn give_default_role(event: Event<Registered>) -> laravel::Result<()> {
+    let user_id = event.user_id;
+    db::query!("INSERT INTO user_roles (user_id, role) VALUES ({user_id}, 'client')").insert().await?;
+    Ok(())
+}
+```
+
+The event is `at_dispatch`, so every listener runs inside the transaction: an `Err` rolls the user back and fails the request, and the user is never left without the role. Keep listeners fast and do not send mail from them (see ADR 0005). Without listeners nothing changes.
+
 ## The god user
 
 `sl@<project>.com.gt` (csgt-cancerbero) logs in like any user. A user with `users.active = false`, which is how csgt-cancerbero disables the god user, cannot log in.

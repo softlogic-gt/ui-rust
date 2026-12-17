@@ -31,6 +31,7 @@ csgt-auth = { git = "https://github.com/softlogic-gt/ui-rust", tag = "v0.3.0" }
 - A layout (`AUTH_LAYOUT`, default `layouts.app`) with a `content` block that loads `@csgt/sidebar`.
 - Routes are PHP's: `/login`, `/logout`, `/register`, `/password/{reset,email,confirm}`, `/email/{verify,resend}`. `AUTH_HOME` (`/home`) is where success goes.
 - Screens get props as one JSON attribute, so `{{` in old input is safe. Do not print `old` values another way.
+- Registration dispatches `csgt_auth::Registered { user_id, email }` inside the insert's transaction (`at_dispatch`). To give new users a default role, write a `#[listener] async fn(event: Event<Registered>)` in the app crate; an `Err` rolls the user back. Keep it quick, no mail.
 - Env: `AUTH_REGISTER`, `AUTH_RESET`, `AUTH_CONFIRM`, `AUTH_MAX_ATTEMPTS`, `AUTH_DECAY_MINUTES`, `AUTH_LOCALE` (`en`/`es`), `AUTH_TAGLINE`.
 - Full guide: `docs/usage.md`.
 

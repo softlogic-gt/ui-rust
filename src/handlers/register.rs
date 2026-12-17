@@ -9,6 +9,7 @@ use laravel::view::View;
 use serde_json::json;
 
 use crate::config::AuthSettings;
+use crate::events::Registered;
 use crate::screen::{self, Screen};
 
 /// The `RegisterController` stub's rules: `name` required, at most 255; `email` required, valid, at most 255 and
@@ -67,10 +68,24 @@ async fn create_and_log_in<U: Authenticatable>(auth: &Auth<U>, form: &Register) 
     let hashed = hash::make(&form.password).await?;
     let now = laravel::now().timestamp();
 
-    db::query!(
-        "INSERT INTO users (name, email, password, created_at, updated_at) VALUES ({name}, {email}, {hashed}, {now}, {now})"
-    )
-    .insert()
+    // The insert and the `Registered` listeners share one transaction: a listener that fails rolls the user back.
+    db::transaction(async |_| {
+        let id = db::query!(
+            "INSERT INTO users (name, email, password, created_at, updated_at) VALUES ({name}, {email}, {hashed}, {now}, {now})"
+        )
+        .insert()
+        .await?
+        .last_insert_id()?
+        .and_then(|id| u64::try_from(id).ok())
+        .ok_or_else(|| laravel::Error::msg("the database did not return the new user's id"))?;
+
+        Registered {
+            user_id: id,
+            email: email.clone(),
+        }
+        .dispatch()
+        .await
+    })
     .await?;
 
     let user = auth

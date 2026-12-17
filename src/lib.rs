@@ -6,6 +6,7 @@
 
 mod active;
 mod config;
+mod events;
 mod handlers;
 mod messages;
 mod routes;
@@ -20,6 +21,7 @@ use laravel::foundation::ServiceProvider;
 use laravel::mail::Address;
 
 pub use self::config::AuthSettings;
+pub use self::events::Registered;
 pub use self::messages::Messages;
 
 const LOCATION: &str = "csgt-auth";
